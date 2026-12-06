@@ -109,3 +109,9 @@ docker_apps:
         dest: config/bookmarks.yaml
         owner: '1000'
         group: '1000'
+
+  # --- Mealie: Rezepte ---
+  - name: mealie
+    compose_template: mealie/docker-compose.yml.j2
+    directories:
+      - {path: data, owner: '1000', group: '1000'}

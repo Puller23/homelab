@@ -1,0 +1,33 @@
+services:
+  mealie:
+    image: {{ mealie_image | to_json }}
+    container_name: mealie
+    restart: unless-stopped
+    mem_limit: 1000m
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: {{ TIMEZONE | to_json }}
+      ALLOW_SIGNUP: "false"
+      DB_ENGINE: sqlite
+      BASE_URL: "https://rezepte.{{ SECRET_DOMAIN }}"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.mealie.rule=Host(`rezepte.{{ SECRET_DOMAIN }}`)"
+      - "traefik.http.routers.mealie.entrypoints=websecure"
+      - "traefik.http.routers.mealie.tls.certresolver=ionos"
+      - "traefik.http.services.mealie.loadbalancer.server.port=9000"
+      - "traefik.docker.network=proxy"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true

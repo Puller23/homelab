@@ -12,3 +12,4 @@ paperless_image: ghcr.io/paperless-ngx/paperless-ngx:2.20.0
 paperless_redis_image: redis:6.2
 esphome_image: ghcr.io/esphome/esphome:2026.10.2@sha256:4a918585150e95e7675be84a347384ff308fde1bd32d0e4472666e1252cc0e8f
 homepage_image: ghcr.io/gethomepage/homepage:latest
+mealie_image: ghcr.io/mealie-recipes/mealie:v3.32.0
