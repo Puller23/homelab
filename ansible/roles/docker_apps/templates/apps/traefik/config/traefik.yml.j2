@@ -21,8 +21,8 @@ certificatesResolvers:
   ionos:
     acme:
       email: "{{ SECRET_IONOS_EMAIL }}"
-      storage: /letsencrypt/acme-staging.json
-      caServer: "https://acme-staging-v02.api.letsencrypt.org/directory"
+      storage: /letsencrypt/acme.json
+      caServer: "https://acme-v02.api.letsencrypt.org/directory"
       dnsChallenge:
         provider: ionos
         delayBeforeCheck: 0
