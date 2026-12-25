@@ -42,7 +42,12 @@ services:
       USERMAP_GID: {{ paperless_gid | string | to_json }}
     volumes:
 {% for volume in ['data', 'consume', 'export', 'media'] %}
-      - {{ volume }}:/usr/src/paperless/{{ volume }}
+      # Bestehende NFS-Daten nicht mit Image-Inhalten/Dateirechten initialisieren.
+      - type: volume
+        source: {{ volume }}
+        target: /usr/src/paperless/{{ volume }}
+        volume:
+          nocopy: true
 {% endfor %}
     networks:
       - backend
