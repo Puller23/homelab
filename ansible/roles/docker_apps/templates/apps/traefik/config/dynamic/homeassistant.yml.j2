@@ -1,7 +1,7 @@
 http:
   routers:
     homeassistant:
-      rule: "Host(`ha.{{ SECRET_DOMAIN }}`)"
+      rule: "Host(`{{ homeassistant_hostname }}`)"
       entryPoints:
         - websecure
       service: homeassistant

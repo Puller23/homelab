@@ -1,4 +1,5 @@
 ---
+homeassistant_hostname: ha.home.ibartels.de
 homeassistant_postgresql_host: "{{ hostvars['db01'].ansible_host }}"
 homeassistant_postgresql_port: 5432
 homeassistant_postgresql_database: homeassistant

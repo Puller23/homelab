@@ -27,7 +27,7 @@
 - Smart Home:
     - Home Assistant:
         icon: home-assistant.png
-        href: "https://ha.{{ SECRET_DOMAIN }}"
+        href: "https://{{ homeassistant_hostname }}"
 {% if SECRET_HOMEPAGE_HOMEASSISTANT_TOKEN | default('') %}
         widget:
           type: homeassistant
@@ -44,6 +44,9 @@
         icon: node-red.png
         href: "https://nodered.{{ SECRET_DOMAIN }}"
 - Anwendungen:
+    - Rezepte:
+        icon: mealie.png
+        href: "https://rezepte.{{ SECRET_DOMAIN }}"
     - Paperless:
         icon: paperless-ngx.png
         href: "https://{{ paperless_hostname }}"
